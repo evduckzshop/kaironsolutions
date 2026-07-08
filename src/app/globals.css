@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Kairon brand — "Sage & Marigold" (Option E, approved July 2026) */
+  --color-canvas: #edf0e0;
+  --color-cream: #fbf9f0;
+  --color-sage-100: #e3e9d2;
+  --color-sage-200: #dce4c8;
+  --color-sage-300: #c2cdaa;
+  --color-sage-400: #a9b892;
+  --color-sage-500: #7e9668;
+  --color-sage-600: #5f7050;
+  --color-sage-700: #4e5c44;
+  --color-brand: #3e5c3b;
+  --color-brand-dark: #324b2f;
+  --color-ink: #243020;
+  --color-marigold: #edb92e;
+  --color-marigold-dark: #d9a626;
+  --color-marigold-light: #f2cb5b;
+  --color-on-marigold: #3c2e05;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-marigold-light);
+  color: var(--color-on-marigold);
+}
+
+/* Accessible focus states (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

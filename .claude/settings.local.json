@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)",
+      "PowerShell(Get-ChildItem \"M:\\\\AI Projects\\\\Kairon UI\\\\kairon-solutions\" -Force | Select-Object -ExpandProperty Name; Move-Item \"$env:TEMP\\\\kairon-spec-temp.md\" \"M:\\\\AI Projects\\\\Kairon UI\\\\kairon-solutions\\\\kairon-solutions-website-spec.md\")",
+      "PowerShell(Move-Item -Destination \"M:\\\\AI Projects\\\\Kairon UI\" -Force)",
+      "PowerShell(npm install resend zod @vercel/analytics next-sanity @sanity/image-url sanity @sanity/vision styled-components)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run build 2>$null)",
+      "PowerShell(git add kairon-solutions-website-spec.md CONTENT-TODO.md .claude/ src/app/globals.css src/app/layout.tsx src/lib/site.ts src/components/ui/ src/components/layout/ package.json package-lock.json .env.example)"
+    ]
+  }
+}
