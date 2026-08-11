@@ -17,20 +17,20 @@ export default function ServicesPage() {
       <Section className="pt-20">
         <SectionHeading
           eyebrow="Services"
-          title="Practical automation, picked for your business"
-          lede="No packages, no bloat. We find the task that eats the most of your week and fix that first. Here's the toolkit we draw from."
+          title="Starting points, not packages"
+          lede="These are the tools we reach for most, not a menu to choose from. We find the task eating the most of your week and fix that first — even if the answer ends up being something none of these describe."
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {services.map((s) => (
             <Card key={s.slug} href={`/services/${s.slug}`}>
-              <div className="mb-4 inline-flex rounded-xl bg-sage-200 p-3 text-brand">
+              <div className="mb-4 inline-flex rounded-xl bg-surface-2 p-3 text-accent-bright">
                 <ServiceIcon icon={s.icon} />
               </div>
-              <h2 className="font-display text-2xl font-semibold text-ink">
+              <h2 className="display text-2xl text-ink">
                 {s.name}
               </h2>
-              <p className="mt-2 leading-relaxed text-sage-700">{s.short}</p>
-              <p className="mt-4 text-sm font-semibold text-brand">
+              <p className="mt-2 leading-relaxed text-muted">{s.short}</p>
+              <p className="mt-4 text-sm font-semibold text-accent-bright">
                 Learn more →
               </p>
             </Card>

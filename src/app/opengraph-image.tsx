@@ -15,13 +15,33 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#edf0e0",
+          background: "#080b12",
+          backgroundImage:
+            "radial-gradient(900px 500px at 10% -10%, rgba(59,130,246,0.28), transparent 60%), radial-gradient(700px 450px at 95% 10%, rgba(96,165,250,0.16), transparent 60%)",
           padding: 72,
-          fontFamily: "Georgia, serif",
+          fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 36, color: "#3e5c3b", fontWeight: 700 }}>
-          Kairon Solutions
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            fontSize: 36,
+            color: "#e6edf7",
+            fontWeight: 700,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: 20,
+              height: 20,
+              background: "#3b82f6",
+              borderRadius: 4,
+            }}
+          />
+          Kairon <span style={{ color: "#60a5fa" }}>Solutions</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
@@ -29,23 +49,24 @@ export default function OgImage() {
               display: "flex",
               fontSize: 76,
               lineHeight: 1.1,
-              color: "#243020",
+              color: "#e6edf7",
               fontWeight: 700,
+              letterSpacing: "-0.02em",
               maxWidth: 950,
             }}
           >
-            Stop doing the same task twice.
+            Whatever&apos;s slowing you down, we build the fix.
           </div>
-          <div style={{ display: "flex", fontSize: 34, color: "#4e5c44", maxWidth: 900 }}>
-            AI automations that give small businesses their time back
+          <div style={{ display: "flex", fontSize: 34, color: "#95a3bc", maxWidth: 900 }}>
+            Custom automation for small businesses
           </div>
         </div>
         <div
           style={{
             display: "flex",
             alignSelf: "flex-start",
-            background: "#edb92e",
-            color: "#3c2e05",
+            background: "#3b82f6",
+            color: "#ffffff",
             fontSize: 28,
             fontWeight: 700,
             padding: "18px 36px",

@@ -48,13 +48,13 @@ export default async function ServicePage({
       {/* What it is */}
       <Section className="pt-20">
         <div className="max-w-3xl">
-          <div className="mb-6 inline-flex rounded-xl bg-sage-200 p-3 text-brand">
+          <div className="mb-6 inline-flex rounded-xl bg-surface-2 p-3 text-accent-bright">
             <ServiceIcon icon={service.icon} />
           </div>
-          <h1 className="font-display text-4xl font-semibold text-balance text-ink sm:text-5xl">
+          <h1 className="display text-4xl text-balance text-ink sm:text-5xl">
             {service.name}
           </h1>
-          <p className="mt-6 text-xl leading-relaxed text-sage-700">
+          <p className="mt-6 text-xl leading-relaxed text-muted">
             {service.intro}
           </p>
           <Button href="/contact" size="lg" className="mt-8">
@@ -64,14 +64,14 @@ export default async function ServicePage({
       </Section>
 
       {/* Who it's for */}
-      <Section tone="cream">
+      <Section tone="surface">
         <SectionHeading eyebrow="Who it's for" title="This fits you if…" />
         <ul className="grid max-w-3xl gap-4">
           {service.whoFor.map((w) => (
             <li key={w} className="flex items-start gap-3 text-lg text-ink">
               <span
                 aria-hidden="true"
-                className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-marigold"
+                className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-accent"
               />
               {w}
             </li>
@@ -87,24 +87,24 @@ export default async function ServicePage({
         />
         <div className="grid gap-5 sm:grid-cols-3">
           {service.useCases.map((u) => (
-            <div key={u.title} className="rounded-2xl bg-cream p-7">
-              <h3 className="font-display text-lg font-semibold text-ink">
+            <div key={u.title} className="rounded-2xl bg-surface p-7">
+              <h3 className="display text-lg text-ink">
                 {u.title}
               </h3>
-              <p className="mt-2 leading-relaxed text-sage-700">{u.detail}</p>
+              <p className="mt-2 leading-relaxed text-muted">{u.detail}</p>
             </div>
           ))}
         </div>
       </Section>
 
       {/* Outcomes */}
-      <Section tone="sage">
+      <Section tone="void">
         <SectionHeading eyebrow="Outcomes" title="What you get out of it" />
         <div className="grid gap-5 sm:grid-cols-3">
           {service.outcomes.map((o) => (
             <div
               key={o}
-              className="rounded-2xl bg-cream p-6 font-display text-lg font-semibold text-ink"
+              className="rounded-2xl bg-surface p-6 display text-lg text-ink"
             >
               {o}
             </div>
@@ -119,20 +119,20 @@ export default async function ServicePage({
           {service.faq.map((f) => (
             <details
               key={f.q}
-              className="group rounded-2xl bg-cream p-6 open:pb-6"
+              className="group rounded-2xl bg-surface p-6 open:pb-6"
             >
               <summary className="cursor-pointer list-none font-semibold text-ink marker:content-none">
                 <span className="flex items-center justify-between gap-4">
                   {f.q}
                   <span
                     aria-hidden="true"
-                    className="text-brand transition-transform group-open:rotate-45"
+                    className="text-accent-bright transition-transform group-open:rotate-45"
                   >
                     +
                   </span>
                 </span>
               </summary>
-              <p className="mt-3 leading-relaxed text-sage-700">{f.a}</p>
+              <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
         </div>

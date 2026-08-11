@@ -1,20 +1,18 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "onDark";
+type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:translate-y-px";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-marigold text-on-marigold hover:bg-marigold-dark active:bg-marigold-dark",
+  // Gradient CTA that lifts and throws light on hover (.grad-cta in globals.css)
+  primary: "grad-cta text-on-accent hover:-translate-y-0.5",
   secondary:
-    "border border-sage-400 text-brand hover:bg-cream hover:border-sage-500",
-  ghost: "text-brand hover:bg-sage-100",
-  onDark:
-    "border border-sage-500 text-cream hover:bg-brand-dark hover:border-sage-400",
+    "border border-hairline-bright bg-surface/60 text-ink backdrop-blur hover:border-accent hover:bg-surface-2 hover:-translate-y-0.5",
+  ghost: "text-muted hover:bg-surface-2 hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {

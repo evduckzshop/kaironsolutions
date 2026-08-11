@@ -10,7 +10,16 @@
       "PowerShell(npm install resend zod @vercel/analytics next-sanity @sanity/image-url sanity @sanity/vision styled-components)",
       "PowerShell(npm run build)",
       "PowerShell(npm run build 2>$null)",
-      "PowerShell(git add kairon-solutions-website-spec.md CONTENT-TODO.md .claude/ src/app/globals.css src/app/layout.tsx src/lib/site.ts src/components/ui/ src/components/layout/ package.json package-lock.json .env.example)"
+      "PowerShell(git add kairon-solutions-website-spec.md CONTENT-TODO.md .claude/ src/app/globals.css src/app/layout.tsx src/lib/site.ts src/components/ui/ src/components/layout/ package.json package-lock.json .env.example)",
+      "Bash(git mv *)",
+      "Bash(git rm *)",
+      "Bash(npx tsc *)",
+      "Bash(rm -rf .next)",
+      "Bash(npm run *)",
+      "Bash(sed -i 's/Example project — real client work coming soon/Draft — write-up in progress/' src/app/portfolio/page.tsx)",
+      "Bash(sed -i 's/Example project — illustrative scenario, real client work coming soon/Draft — write-up in progress, not approved for publication/' \"src/app/portfolio/[slug]/page.tsx\")",
+      "Bash(git checkout *)",
+      "Bash(git add *)"
     ]
   }
 }

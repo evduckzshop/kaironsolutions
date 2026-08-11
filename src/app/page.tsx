@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { CtaSection } from "@/components/CtaSection";
+import { Reveal } from "@/components/motion/Reveal";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { services } from "@/lib/services";
+import { getProjects } from "@/lib/portfolio";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} — AI automation for small businesses`,
+  title: `${site.name} — ${site.tagline}`,
   description:
-    "Stop doing the same task twice. Kairon builds AI automations that give small businesses their time back — workflow automation, chatbots, custom tools, and more.",
+    "Whatever is slowing your business down, Kairon builds the fix. Custom automation for small businesses — workflow automation, chatbots, and bespoke tools.",
 };
 
 const pains = [
@@ -30,6 +32,14 @@ const pains = [
     title: "Copy-paste data entry",
     detail: "Moving numbers from emails to spreadsheets, again and again.",
   },
+];
+
+// Hero panel: real projects, chosen to show range rather than a single flow.
+// Three businesses with nothing in common is the argument the page is making.
+const range = [
+  { from: "Vintage clothing", to: "Voice-to-inventory tool" },
+  { from: "Trading cards", to: "Full operations platform" },
+  { from: "Creative agency", to: "Automated newsletters" },
 ];
 
 const steps = [
@@ -53,61 +63,97 @@ const steps = [
   },
 ];
 
-// [PLACEHOLDER] Testimonials pending client (CONTENT-TODO.md #6).
-const testimonials = [
-  {
-    quote:
-      "The hours I used to spend on order entry every evening are just… gone. I actually close the laptop at 6 now.",
-    name: "Placeholder — retail owner",
-  },
-  {
-    quote:
-      "They explained everything in normal words, built exactly what we needed, and nothing broke. That's rare.",
-    name: "Placeholder — services business",
-  },
-];
+export default async function HomePage() {
+  // Real work, in place of the invented testimonials that used to sit here.
+  // Add a testimonials section back once real client quotes exist.
+  const projects = (await getProjects()).slice(0, 3);
 
-export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <Section className="pt-20 sm:pt-28">
-        <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-sage-600">
-            AI workflow automation for small businesses
-          </p>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-balance text-ink sm:text-6xl">
-            Stop doing the same task twice.
-          </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-sage-700">
-            Kairon builds AI automations that give small businesses their time
-            back — so you can spend your day growing the business, not
-            retyping data.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Button href="/contact" size="lg">
-              Book a free call
-            </Button>
-            <Button href="/work" size="lg" variant="secondary">
-              See our work
-            </Button>
+      <Section grid className="pt-20 sm:pt-28">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="max-w-2xl">
+            <Reveal as="p" className="eyebrow mb-5">
+              Custom automation for small businesses
+            </Reveal>
+            <Reveal delay={80}>
+              <h1 className="display text-4xl leading-[1.08] text-balance text-ink sm:text-6xl">
+                Whatever&apos;s slowing you down, we build the fix.
+              </h1>
+            </Reveal>
+            <Reveal as="p" delay={160} className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+              No packages, no template. We start with the work that&apos;s
+              actually costing you time, then build the tool that removes it —
+              whatever that turns out to be.
+            </Reveal>
+            <Reveal delay={240} className="mt-9 flex flex-wrap gap-4">
+              <Button href="/contact" size="lg">
+                Book a free call
+              </Button>
+              <Button href="/portfolio" size="lg" variant="secondary">
+                See our work
+              </Button>
+            </Reveal>
           </div>
+
+          {/* Range panel — three real builds, deliberately unalike */}
+          <Reveal delay={320} className="relative hidden lg:block">
+            <div className="float-slow panel rounded-3xl p-7 [transform:perspective(1200px)_rotateY(-7deg)_rotateX(3deg)]">
+              <p className="eyebrow mb-5">What we have been asked for</p>
+              <ul className="space-y-3">
+                {range.map((r, i) => (
+                  <li
+                    key={r.from}
+                    className="relative rounded-xl border border-hairline bg-void/60 px-4 py-3"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs text-dim">{r.from}</span>
+                      <span
+                        aria-hidden="true"
+                        className="ml-auto h-1.5 w-1.5 rounded-full bg-accent"
+                        style={{
+                          animation: `pulse-line 2.4s ease-in-out ${i * 0.3}s infinite`,
+                        }}
+                      />
+                    </div>
+                    <p className="mt-1 text-sm text-ink">{r.to}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 flex items-center justify-between rounded-xl border border-accent/25 bg-accent/8 px-4 py-3">
+                <span className="font-mono text-xs text-accent-bright">
+                  in_common
+                </span>
+                <span className="display text-lg text-accent-bright">Nothing</span>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 [background:radial-gradient(24rem_18rem_at_60%_50%,rgba(59,130,246,0.18),transparent_70%)]"
+            />
+          </Reveal>
         </div>
       </Section>
 
       {/* Problem / empathy */}
-      <Section tone="cream">
+      <Section tone="surface">
         <SectionHeading
-          eyebrow="Sound familiar?"
-          title="You didn't start a business to do data entry."
-          lede="Every week, hours disappear into repetitive admin. It's not hard work — it's just endless. And it's exactly the kind of work software should be doing for you."
+          eyebrow="The problem"
+          title="No two businesses are stuck on the same thing"
+          lede="These are the ones we hear most. Yours might be none of them — that is what the first call is for."
         />
         <div className="grid gap-5 sm:grid-cols-2">
-          {pains.map((p) => (
-            <div key={p.title} className="rounded-2xl bg-sage-100 p-6">
-              <h3 className="font-semibold text-ink">{p.title}</h3>
-              <p className="mt-2 text-sage-700">{p.detail}</p>
-            </div>
+          {pains.map((p, i) => (
+            <Reveal key={p.title} delay={i * 70}>
+              <TiltCard>
+                <span className="font-mono text-xs text-dim">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold text-ink">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{p.detail}</p>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </Section>
@@ -115,133 +161,88 @@ export default function HomePage() {
       {/* Services preview */}
       <Section>
         <SectionHeading
-          eyebrow="What we do"
-          title="Five ways we hand you your time back"
-          lede="Every engagement starts with the question: what's eating your week? Then we pick the right tool for the job."
+          eyebrow="Services"
+          title="Starting points, not packages"
+          lede="Most projects combine a few of these. Some end up as something that is not on this list at all — which is fine, because we build to the problem, not from a catalogue."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <Card key={s.slug} href={`/services/${s.slug}`}>
-              <div className="mb-4 inline-flex rounded-xl bg-sage-200 p-3 text-brand">
-                <ServiceIcon icon={s.icon} />
-              </div>
-              <h3 className="font-display text-xl font-semibold text-ink">
-                {s.name}
-              </h3>
-              <p className="mt-2 leading-relaxed text-sage-700">{s.short}</p>
-              <p className="mt-4 text-sm font-semibold text-brand">
-                Learn more →
-              </p>
-            </Card>
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 60}>
+              <TiltCard href={`/services/${s.slug}`}>
+                <div className="mb-5 inline-flex rounded-xl border border-hairline bg-surface-2 p-3 text-accent-bright shadow-[0_0_24px_-8px_rgba(59,130,246,0.5)]">
+                  <ServiceIcon icon={s.icon} />
+                </div>
+                <h3 className="display text-xl text-ink">{s.name}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{s.short}</p>
+                <p className="mt-5 font-mono text-xs text-accent-bright transition-transform duration-200 group-hover:translate-x-1">
+                  Learn more →
+                </p>
+              </TiltCard>
+            </Reveal>
           ))}
-          <div className="flex items-center justify-center rounded-2xl border-2 border-dashed border-sage-300 p-8 text-center">
-            <div>
-              <p className="font-display text-lg font-semibold text-ink">
-                Not sure which fits?
-              </p>
-              <p className="mt-2 text-sm text-sage-700">
-                That's what the free call is for.
-              </p>
-              <Button href="/contact" className="mt-4" variant="secondary">
-                Ask us
-              </Button>
+          <Reveal delay={services.length * 60}>
+            <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-hairline-bright p-8 text-center">
+              <div>
+                <p className="display text-lg text-ink">Not sure which fits?</p>
+                <p className="mt-2 text-sm text-muted">
+                  That's what the free call is for.
+                </p>
+                <Button href="/contact" className="mt-5" variant="secondary">
+                  Ask us
+                </Button>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* How it works */}
-      <Section tone="sage">
-        <SectionHeading eyebrow="How it works" title="Three steps. No jargon." />
-        <ol className="grid gap-5 sm:grid-cols-3">
-          {steps.map((s) => (
-            <li key={s.n} className="rounded-2xl bg-cream p-7">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-marigold font-display text-lg font-semibold text-on-marigold"
-              >
-                {s.n}
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-2 leading-relaxed text-sage-700">{s.detail}</p>
-            </li>
+      <Section tone="void">
+        <SectionHeading eyebrow="Process" title="How it works" />
+        <ol className="relative grid gap-5 sm:grid-cols-3">
+          {/* Connector rail behind the steps */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-12 hidden h-px bg-gradient-to-r from-transparent via-hairline-bright to-transparent sm:block"
+          />
+          {steps.map((s, i) => (
+            <Reveal key={s.n} as="li" delay={i * 100} className="relative">
+              <div className="panel h-full rounded-2xl p-7">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent font-mono text-base font-medium text-on-accent shadow-[0_0_24px_-4px_rgba(96,165,250,0.6)]"
+                >
+                  {s.n}
+                </span>
+                <h3 className="mt-5 display text-xl text-ink">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{s.detail}</p>
+              </div>
+            </Reveal>
           ))}
         </ol>
       </Section>
 
-      {/* Social proof — [PLACEHOLDER] until client supplies testimonials */}
+      {/* Social proof — real projects, not quotes */}
       <Section>
         <SectionHeading
-          eyebrow="What clients say"
-          title="Real relief, in their words"
+          eyebrow="Selected work"
+          title="Three businesses, nothing alike"
+          lede="A vintage clothing seller, a trading card business, and a creative agency. Same two people, three completely different tools."
         />
-        <div className="grid gap-5 sm:grid-cols-2">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="rounded-2xl bg-cream p-8">
-              <blockquote className="font-display text-lg leading-relaxed text-ink">
-                “{t.quote}”
-              </blockquote>
-              <figcaption className="mt-4 text-sm font-semibold text-sage-600">
-                {t.name}
-              </figcaption>
-            </figure>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {projects.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 80}>
+              <TiltCard href={`/portfolio/${p.slug}`}>
+                <p className="font-mono text-xs text-dim">{p.client}</p>
+                <h3 className="mt-3 display text-lg text-balance text-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-4 font-mono text-xs text-accent-bright transition-transform duration-200 group-hover:translate-x-1">
+                  Read the story →
+                </p>
+              </TiltCard>
+            </Reveal>
           ))}
-        </div>
-      </Section>
-
-      {/* Featured product highlight */}
-      <Section tone="cream">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-sage-600">
-              From our workshop
-            </p>
-            <h2 className="font-display text-3xl font-semibold text-balance text-ink sm:text-4xl">
-              Log inventory by talking.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-sage-700">
-              We're building a speech-to-text inventory app for vintage,
-              thrift, and resale vendors. Describe an item out loud — get a
-              clean, structured inventory record. No more late nights at the
-              keyboard.
-            </p>
-            <Button href="/product" className="mt-7" variant="secondary">
-              See the product
-            </Button>
-          </div>
-          <div className="rounded-2xl bg-sage-200 p-8">
-            {/* [PLACEHOLDER] Product mockup pending (CONTENT-TODO.md #3) */}
-            <div className="rounded-xl bg-cream p-6">
-              <p className="text-sm font-semibold text-sage-600">You say:</p>
-              <p className="mt-1 font-display text-lg text-ink">
-                “Levi's 501s, dark wash, size 32, great condition, fifteen
-                dollars”
-              </p>
-              <p className="mt-5 text-sm font-semibold text-sage-600">
-                You get:
-              </p>
-              <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-                <div className="rounded-lg bg-sage-100 px-3 py-2">
-                  <span className="text-sage-600">Brand</span>
-                  <p className="font-semibold text-ink">Levi's</p>
-                </div>
-                <div className="rounded-lg bg-sage-100 px-3 py-2">
-                  <span className="text-sage-600">Item</span>
-                  <p className="font-semibold text-ink">501 jeans</p>
-                </div>
-                <div className="rounded-lg bg-sage-100 px-3 py-2">
-                  <span className="text-sage-600">Size</span>
-                  <p className="font-semibold text-ink">32</p>
-                </div>
-                <div className="rounded-lg bg-sage-100 px-3 py-2">
-                  <span className="text-sage-600">Price</span>
-                  <p className="font-semibold text-ink">$15</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </Section>
 

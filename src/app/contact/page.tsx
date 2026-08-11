@@ -15,27 +15,27 @@ export default function ContactPage() {
     <Section className="pt-20">
       <SectionHeading
         eyebrow="Contact"
-        title="Let's find your hours"
-        lede="Two ways to start — book a call directly, or tell us what's eating your time and we'll get back within one business day."
+        title="Get in touch"
+        lede="Book a call directly, or tell us what is eating your time and we will reply within one business day."
       />
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="mb-6 font-display text-2xl font-semibold text-ink">
+          <h2 className="mb-6 display text-2xl text-ink">
             Send us a message
           </h2>
           <ContactForm />
-          <p className="mt-6 text-sm text-sage-600">
+          <p className="mt-6 text-sm text-dim">
             Prefer email? Reach us at{" "}
             <a
               href={`mailto:${site.contactEmail}`}
-              className="font-semibold text-brand hover:underline"
+              className="font-semibold text-accent-bright hover:underline"
             >
               {site.contactEmail}
             </a>
           </p>
         </div>
         <div>
-          <h2 className="mb-6 font-display text-2xl font-semibold text-ink">
+          <h2 className="mb-6 display text-2xl text-ink">
             Book a free discovery call
           </h2>
           <BookingCta />

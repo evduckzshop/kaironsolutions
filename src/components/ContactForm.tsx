@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputCls =
-  "w-full rounded-xl border border-sage-300 bg-cream px-4 py-3 text-ink placeholder:text-sage-500 focus:border-brand";
+  "w-full rounded-xl border border-hairline-bright bg-surface px-4 py-3 text-ink placeholder:text-dim focus:border-accent";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -47,12 +47,12 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl bg-sage-200 p-8 text-center"
+        className="rounded-2xl bg-surface-2 p-8 text-center"
       >
-        <p className="font-display text-2xl font-semibold text-ink">
+        <p className="display text-2xl text-ink">
           Got it — thanks!
         </p>
-        <p className="mt-2 text-sage-700">
+        <p className="mt-2 text-muted">
           We'll get back to you within one business day.
         </p>
       </div>
@@ -72,7 +72,7 @@ export function ContactForm() {
           required
           autoComplete="name"
           className={inputCls}
-          placeholder="Alex Rivera"
+          placeholder="Neil Chambers"
         />
       </div>
 
@@ -87,13 +87,13 @@ export function ContactForm() {
           required
           autoComplete="email"
           className={inputCls}
-          placeholder="alex@yourbusiness.com"
+          placeholder="neil@yourbusiness.com"
         />
       </div>
 
       <div>
         <label htmlFor="business" className="mb-1.5 block text-sm font-semibold text-ink">
-          Business name <span className="font-normal text-sage-600">(optional)</span>
+          Business name <span className="font-normal text-dim">(optional)</span>
         </label>
         <input
           id="business"
@@ -101,7 +101,7 @@ export function ContactForm() {
           type="text"
           autoComplete="organization"
           className={inputCls}
-          placeholder="Rivera Vintage Co."
+          placeholder="Chambers Foundation"
         />
       </div>
 

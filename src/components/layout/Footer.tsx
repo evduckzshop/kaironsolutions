@@ -5,19 +5,22 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-ink text-cream">
-      <Container className="py-14">
+    <footer className="relative mt-auto overflow-hidden border-t border-hairline bg-void">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [background:radial-gradient(40rem_20rem_at_20%_0%,rgba(59,130,246,0.08),transparent_70%)]"
+      />
+      <Container className="relative py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
-            <Logo onDark />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-sage-300">
-              {site.tagline}. Practical automation for small businesses — no
-              hype, no jargon.
+            <Logo />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+              {site.description}
             </p>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-sage-400">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-dim">
               Explore
             </h2>
             <ul className="mt-4 space-y-2">
@@ -25,7 +28,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-sage-300 hover:text-cream"
+                    className="text-sm text-muted transition-colors hover:text-accent-bright"
                   >
                     {item.label}
                   </Link>
@@ -35,20 +38,20 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-sage-400">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-dim">
               Get in touch
             </h2>
-            <ul className="mt-4 space-y-2 text-sm text-sage-300">
+            <ul className="mt-4 space-y-2 text-sm text-muted">
               <li>
                 <a
                   href={`mailto:${site.contactEmail}`}
-                  className="hover:text-cream"
+                  className="transition-colors hover:text-accent-bright"
                 >
                   {site.contactEmail}
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-cream">
+                <Link href="/contact" className="transition-colors hover:text-accent-bright">
                   Book a free discovery call
                 </Link>
               </li>
@@ -57,7 +60,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-brand pt-6 text-xs text-sage-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>

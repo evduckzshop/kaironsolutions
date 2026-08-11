@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+/**
+ * Static depth panel. For cards that should tilt toward the cursor, use
+ * TiltCard instead.
+ */
 export function Card({
   children,
   className = "",
@@ -10,11 +14,7 @@ export function Card({
   className?: string;
   href?: string;
 }) {
-  const cls = `block rounded-2xl bg-cream p-6 sm:p-8 ${
-    href
-      ? "transition-transform duration-150 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(36,48,32,0.08)]"
-      : ""
-  } ${className}`;
+  const cls = `panel block rounded-2xl p-6 sm:p-8 ${href ? "panel-hover" : ""} ${className}`;
 
   if (href) {
     return (

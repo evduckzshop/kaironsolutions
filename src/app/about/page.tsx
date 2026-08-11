@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CtaSection } from "@/components/CtaSection";
 import { site } from "@/lib/site";
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
 
 const values = [
   {
-    title: "Practical over hype",
+    title: "Your problem first, not our product",
     detail:
-      "We don't sell 'AI transformation.' We fix the task that ate your Tuesday. If a spreadsheet formula solves it, we'll tell you that instead.",
+      "We don't arrive with something to sell. We look at how your business actually runs and build for that — and if a spreadsheet formula solves it, we'll tell you that instead.",
   },
   {
     title: "Small-business first",
@@ -27,20 +28,11 @@ const values = [
   },
 ];
 
-// TODO(client): bios + headshots pending (CONTENT-TODO.md #7)
+// Deliberately no per-person bios: Matthew and Justin do the same work and
+// share credit for all of it. The shared statement below does the describing.
 const founders = [
-  {
-    name: "Matthew Tran",
-    role: "Co-founder",
-    bio: "[PLACEHOLDER] Bio coming soon — Matthew leads product and engineering, turning messy manual workflows into tools that run themselves.",
-    initials: "MT",
-  },
-  {
-    name: "Justin Nguyen",
-    role: "Co-founder",
-    bio: "[PLACEHOLDER] Bio coming soon — Justin leads client strategy, finding the hours hiding in a business's week and mapping the way back to them.",
-    initials: "JN",
-  },
+  { name: "Matthew Tran", role: "Co-founder", photo: "/team/matt.jpg" },
+  { name: "Justin Nguyen", role: "Co-founder", photo: "/team/justin.png" },
 ];
 
 export default function AboutPage() {
@@ -48,14 +40,12 @@ export default function AboutPage() {
     <>
       <Section className="pt-20">
         <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-sage-600">
-            About us
-          </p>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-balance text-ink sm:text-5xl">
-            Named for the moment things click.
+          <p className="eyebrow mb-5">About</p>
+          <h1 className="display text-4xl leading-tight text-balance text-ink sm:text-5xl">
+            Why Kairon
           </h1>
           {/* TODO(client): confirm/refine name story (CONTENT-TODO.md #2) */}
-          <div className="mt-6 space-y-4 text-xl leading-relaxed text-sage-700">
+          <div className="mt-6 space-y-4 text-xl leading-relaxed text-muted">
             <p>
               The ancient Greeks had two words for time.{" "}
               <em>Chronos</em> is clock time — the kind that gets eaten by
@@ -72,43 +62,63 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="cream">
-        <SectionHeading eyebrow="Who we are" title="The founders" />
+      <Section tone="surface">
+        <SectionHeading
+          eyebrow="Who we are"
+          title="The founders"
+          lede="Kairon is the two of us, and we both do all of it."
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           {founders.map((f) => (
-            <div key={f.name} className="rounded-2xl bg-canvas p-8">
-              {/* [PLACEHOLDER] Headshot pending — initials avatar until supplied */}
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand font-display text-2xl font-semibold text-cream">
-                {f.initials}
+            <div
+              key={f.name}
+              className="flex items-center gap-5 rounded-2xl bg-canvas p-8"
+            >
+              {/* Object position biased upward — both photos are full-body
+                  shots, so a centred square crop would cut the face. */}
+              <Image
+                src={f.photo}
+                alt={f.name}
+                width={224}
+                height={224}
+                className="h-24 w-24 shrink-0 rounded-full border border-hairline object-cover object-[50%_28%]"
+              />
+              <div>
+                <h3 className="display text-2xl text-ink">{f.name}</h3>
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-dim">
+                  {f.role}
+                </p>
               </div>
-              <h3 className="mt-5 font-display text-2xl font-semibold text-ink">
-                {f.name}
-              </h3>
-              <p className="text-sm font-semibold uppercase tracking-wider text-sage-600">
-                {f.role}
-              </p>
-              <p className="mt-3 leading-relaxed text-sage-700">{f.bio}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-8 max-w-3xl text-lg leading-relaxed text-muted">
+          <p>
+            There is no split between us. We both talk to clients, design the
+            automation, write the code, and test it before it ships — every
+            project, start to finish. Whichever of us you speak to is one of the
+            two people who built it.
+          </p>
         </div>
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="How we work" title="Three things we won't compromise on" />
+        <SectionHeading eyebrow="How we work" title="What we hold to" />
         <div className="grid gap-5 sm:grid-cols-3">
           {values.map((v) => (
-            <div key={v.title} className="rounded-2xl bg-cream p-7">
-              <h3 className="font-display text-xl font-semibold text-ink">
+            <div key={v.title} className="rounded-2xl bg-surface p-7">
+              <h3 className="display text-xl text-ink">
                 {v.title}
               </h3>
-              <p className="mt-2 leading-relaxed text-sage-700">{v.detail}</p>
+              <p className="mt-2 leading-relaxed text-muted">{v.detail}</p>
             </div>
           ))}
         </div>
       </Section>
 
       <CtaSection
-        title="Let's find your kairos moment"
+        title="Talk to the founders"
         lede={`Book a free discovery call with ${site.founders[0]} and ${site.founders[1]}. Thirty minutes, plain English, zero pressure.`}
       />
     </>
