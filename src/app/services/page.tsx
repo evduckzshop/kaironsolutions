@@ -8,7 +8,7 @@ import { services } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Workflow automation, email marketing, AI chatbots, custom AI apps, and websites — five practical ways Kairon gives small businesses their time back.",
+    "Workflow automation, email marketing, AI chatbots, custom AI apps, and websites — practical ways Kairon gives small businesses their time back.",
 };
 
 export default function ServicesPage() {

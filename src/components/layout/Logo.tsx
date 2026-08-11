@@ -1,19 +1,22 @@
 import Link from "next/link";
 
-// Text wordmark — mono, uppercase, letterspaced. This is the intended mark
-// until the client supplies a logo (CONTENT-TODO.md #1).
+// Text wordmark. The "ai" sitting inside KAIRON is highlighted — uppercased by
+// CSS, so it reads as K-AI-RON. This is the intended mark until the client
+// supplies a logo (CONTENT-TODO.md #1).
 export function Logo() {
   return (
     <Link
       href="/"
-      className="group inline-flex items-center gap-2.5 font-mono text-base font-medium uppercase tracking-[0.16em] text-ink"
+      className="group inline-block whitespace-nowrap font-mono text-base font-medium uppercase tracking-[0.16em] text-ink"
       aria-label="Kairon Solutions — home"
     >
-      <span
-        aria-hidden="true"
-        className="relative inline-block h-2.5 w-2.5 rounded-sm bg-accent shadow-[0_0_12px_rgba(96,165,250,0.7)] transition-transform duration-300 group-hover:rotate-45"
-      />
-      Kairon<span className="text-accent-bright"> Solutions</span>
+      K
+      <span className="text-accent-bright transition-[text-shadow] duration-300 [text-shadow:0_0_14px_rgba(96,165,250,0.55)] group-hover:[text-shadow:0_0_20px_rgba(96,165,250,0.9)]">
+        ai
+      </span>
+      ron{" "}
+      {/* Same blue as the "ai", but no glow — that is what keeps AI distinct */}
+      <span className="text-accent-bright">Solutions</span>
     </Link>
   );
 }

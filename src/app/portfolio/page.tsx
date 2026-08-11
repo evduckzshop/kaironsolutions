@@ -19,7 +19,7 @@ export default async function PortfolioPage() {
         <SectionHeading
           eyebrow="Portfolio"
           title="Selected work"
-          lede="A vintage clothing seller, a trading card business, and a creative agency. Nothing in common — which is the point."
+          lede="Every project starts with a different problem."
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {projects.map((c) => (

@@ -226,8 +226,8 @@ export default async function HomePage() {
       <Section>
         <SectionHeading
           eyebrow="Selected work"
-          title="Three businesses, nothing alike"
-          lede="A vintage clothing seller, a trading card business, and a creative agency. Same two people, three completely different tools."
+          title="Nothing we build looks the same"
+          lede="Different industries, different problems. The approach is the only part that repeats."
         />
         <div className="grid gap-5 sm:grid-cols-3">
           {projects.map((p, i) => (

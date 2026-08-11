@@ -19,7 +19,10 @@
       "Bash(sed -i 's/Example project — real client work coming soon/Draft — write-up in progress/' src/app/portfolio/page.tsx)",
       "Bash(sed -i 's/Example project — illustrative scenario, real client work coming soon/Draft — write-up in progress, not approved for publication/' \"src/app/portfolio/[slug]/page.tsx\")",
       "Bash(git checkout *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(gh repo *)",
+      "Bash(git remote *)"
     ]
   }
 }
